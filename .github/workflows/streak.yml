@@ -1,4 +1,3 @@
-```yaml
 name: Nishant Daily GitHub Streak
 
 on:
@@ -28,4 +27,3 @@ jobs:
           git add streak.txt
           git commit -m "Daily streak update" || exit 0
           git push
-```
