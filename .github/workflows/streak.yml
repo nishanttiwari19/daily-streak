@@ -1,0 +1,31 @@
+```yaml
+name: Nishant Daily GitHub Streak
+
+on:
+  schedule:
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Update Daily Streak
+        run: |
+          date -u +"Last updated: %Y-%m-%d %H:%M:%S UTC" > streak.txt
+
+      - name: Commit Changes
+        run: |
+          git config user.name "nishanttiwari19"
+          git config user.email "tiwarinishant985@gmail.com"
+          git add streak.txt
+          git commit -m "Daily streak update" || exit 0
+          git push
+```
